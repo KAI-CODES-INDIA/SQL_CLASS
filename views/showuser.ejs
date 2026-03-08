@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <style>
+      table,
+      td,
+      th,
+      tr {
+        border: 1px solid black;
+        border-collapse: collapse;
+        margin: 20px auto;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>The Total No of User are: <%= users.length %></h2>
+    <a href="user/new">Join Us</a>
+    <table>
+      <caption>
+        User Data
+      </caption>
+      <tr>
+        <th>SN</th>
+        <th>id</th>
+        <th>username</th>
+        <th>email</th>
+        <!-- <th>password</th> -->
+
+      </tr>
+      <% for( let i = 0; i <users.length; i++ ) { %>
+        <tr>
+        <td><%= count++ %></td>
+        <td><%= users[i].id %></td>
+        <td><%= users[i].username %></td>
+        <td><%= users[i].email %></td>
+        <!-- <td><%= users[i].password %></td> -->
+        <td><form method="GET" action="/user/<%= users[i].id %>/edit">
+            <button>Edit</button>
+        </form></td>
+         <td><form method="get" action="/user/<%= users[i].id %>/delete">
+            <button type="submit">DELETE</button>
+        </form></td>
+      </tr>
+       <% } %>
+      </table>
+  </body>
+</html>

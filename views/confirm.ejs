@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DElete COnfirmation</title>
+  </head>
+  <body>
+    <h2>You are about to delete this user <%= result[0].email %></h2>
+    <form method="POST" action="/user/<%= result[0].id %>?_method=DELETE">
+      <H2>Confirm Using password</H2>
+      <input
+        type="password"
+        name="password"
+        placeholder="Enter your password"
+      />
+      <br />
+      <button type="submit">DELETE</button>
+    </form>
+  </body>
+</html>
